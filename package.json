@@ -10,7 +10,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "worker:scheduler": "tsx workers/scheduler.ts",
-    "worker:publisher": "tsx workers/publisher.ts"
+    "worker:publisher": "tsx workers/publisher.ts",
+    "worker:coldmail": "tsx workers/coldmail-sender.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",

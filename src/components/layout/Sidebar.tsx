@@ -5,12 +5,17 @@ import { usePathname } from 'next/navigation';
 import {
   BarChart3,
   Calendar,
+  Gauge,
   Hash,
   Home,
   Image as ImageIcon,
   Inbox,
+  KanbanSquare,
   ListOrdered,
+  MailCheck,
   PenLine,
+  Send,
+  Server,
   Settings,
   Sparkles,
 } from 'lucide-react';
@@ -28,6 +33,14 @@ const nav = [
   { href: '/hashtags', label: 'Hashtags', icon: Hash },
   { href: '/ia', label: 'IA Rédaction', icon: Sparkles },
   { href: '/parametres', label: 'Paramètres', icon: Settings },
+];
+
+const prospectionNav = [
+  { href: '/prospection', label: 'Pilotage', icon: Gauge },
+  { href: '/prospection/infrastructure', label: 'Infrastructure', icon: Server },
+  { href: '/prospection/campagnes', label: 'Campagnes', icon: Send },
+  { href: '/prospection/crm', label: 'CRM Prospects', icon: KanbanSquare },
+  { href: '/prospection/reponses', label: 'Réponses', icon: MailCheck },
 ];
 
 export default function Sidebar() {
@@ -57,6 +70,23 @@ export default function Sidebar() {
       {/* Navigation */}
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3">
         {nav.map(({ href, label, icon: Icon }) => {
+          const active = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={`sidebar-link ${active ? 'sidebar-link-active' : ''}`}
+            >
+              <Icon size={17} strokeWidth={2} />
+              {label}
+            </Link>
+          );
+        })}
+
+        <p className="px-3 pb-1 pt-5 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+          Prospection
+        </p>
+        {prospectionNav.map(({ href, label, icon: Icon }) => {
           const active = pathname === href;
           return (
             <Link
